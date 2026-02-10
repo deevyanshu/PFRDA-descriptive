@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let timerInterval;
     let isTimerRunning = false;
 
-    const apiKey="AIzaSyAap_LoDDUP7p3VShFV6uOyXH53V_UWdpA"
+    const apiKey=""
     const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
     const updateTimer = () => {
@@ -238,4 +238,5 @@ document.addEventListener('DOMContentLoaded', () => {
     updateWordCount(preciseTextarea, preciseWordCount, 200);
     showSection('essay-section', 'essay-btn'); // Ensure essay is active by default
     // startTimer();
+
 });
