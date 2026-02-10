@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PFRDA English Descriptive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #1a202c;
+        }
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+        .content-section {
+            display: none;
+        }
+        .content-section.active {
+            display: block;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: #1a202c;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            width: 90%;
+            max-width: 600px;
+        }
+        .modal-close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            color: #ccc;
+            font-size: 1.5rem;
+            cursor: pointer;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4">
+
+    <div class="container bg-gray-800 rounded-xl shadow-lg w-full">
+        <!-- Navigation Bar with Title and Timer -->
+        <nav class="bg-blue-800 text-white p-4 rounded-t-xl flex flex-col md:flex-row items-center justify-between">
+            <h1 class="text-xl md:text-2xl font-bold mb-2 md:mb-0">PFRDA English Descriptive</h1>
+            <div class="flex items-center space-x-4">
+                <div class="text-md md:text-lg font-medium">
+                    Time Remaining: <span id="timer">01:00:00</span>
+                </div>
+                <button id="toggle-timer-btn" class="px-3 py-1 bg-blue-500 hover:bg-blue-600 transition-colors text-white font-semibold rounded-lg shadow-md">
+                    Start
+                </button>
+            </div>
+        </nav>
+
+        <div class="p-6 md:p-10">
+            <!-- Navigation Buttons -->
+            <div class="flex flex-col md:flex-row justify-center space-y-4 md:space-y-0 md:space-x-4 mb-8">
+                <button id="essay-btn" class="flex-1 px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition-colors">
+                    Essay
+                </button>
+                <button id="precise-btn" class="flex-1 px-6 py-3 bg-gray-700 text-white font-semibold rounded-lg shadow-md hover:bg-gray-600 transition-colors">
+                    Precise
+                </button>
+                <button id="comprehension-btn" class="flex-1 px-6 py-3 bg-gray-700 text-white font-semibold rounded-lg shadow-md hover:bg-gray-600 transition-colors">
+                    Comprehension
+                </button>
+            </div>
+
+            <!-- Essay Section (Active by Default) -->
+            <div id="essay-section" class="content-section active">
+                <h2 class="text-2xl font-semibold text-gray-200 mb-4">Essay Writing</h2>
+                <div class="mb-4">
+                    <label for="essay-title" class="block text-gray-200 font-medium mb-2">Title</label>
+                    <input type="text" id="essay-title" placeholder="Enter your essay title" class="w-full px-4 py-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700 text-white">
+                </div>
+                <div class="mb-4">
+                    <label for="essay-text" class="block text-gray-200 font-medium mb-2">Essay</label>
+                    <textarea id="essay-text" rows="15" class="w-full px-4 py-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700 text-white" placeholder="Start writing your essay here..."></textarea>
+                    <div class="text-right text-sm text-gray-400 mt-1">
+                        <span id="essay-word-count">300</span> words remaining
+                    </div>
+
+                    <div class="text-left mt-1">
+                    <button id="evaluate-essay-btn" class="px-3 py-1 bg-blue-500 hover:bg-blue-600 transition-colors text-white font-semibold rounded-lg shadow-md">
+                        Evaluate Essay
+                    </button>
+                </div>
+                </div>
+            </div>
+
+            <!-- Precise Section -->
+            <div id="precise-section" class="content-section">
+                <h2 class="text-2xl font-semibold text-gray-200 mb-4">Precise Writing</h2>
+                <div class="mb-4">
+                    <label for="precise-passage" class="block text-gray-200 font-medium mb-2">Passage</label>
+                    <textarea id="precise-passage" rows="10" class="w-full px-4 py-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700 text-white" placeholder="Paste or type the passage here..."></textarea>
+                </div>
+                <div class="mb-4">
+                    <label for="precise-text" class="block text-gray-200 font-medium mb-2">Precise</label>
+                    <textarea id="precise-text" rows="8" class="w-full px-4 py-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700 text-white" placeholder="Start writing your precise here..."></textarea>
+                    <div class="text-right text-sm text-gray-400 mt-1">
+                        <span id="precise-word-count">200</span> words remaining
+                    </div>
+
+                    <div class="text-left mt-1">
+                        <button id="evaluate-precise-btn" class="px-3 py-1 bg-blue-500 hover:bg-blue-600 transition-colors text-white font-semibold rounded-lg shadow-md">
+                            Evaluate Precise
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comprehension Section -->
+            <div id="comprehension-section" class="content-section">
+                <h2 class="text-2xl font-semibold text-gray-200 mb-4">Reading Comprehension</h2>
+                <div class="mb-4">
+                    <label for="comprehension-passage" class="block text-gray-200 font-medium mb-2">Passage</label>
+                    <textarea id="comprehension-passage" rows="10" class="w-full px-4 py-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700 text-white" placeholder="Paste or type the passage here..."></textarea>
+                </div>
+                <div class="mb-4">
+                    <label for="comprehension-text" class="block text-gray-200 font-medium mb-2">Answer</label>
+                    <textarea id="comprehension-text" rows="8" class="w-full px-4 py-2 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-700 text-white" placeholder="Write your answer here..."></textarea>
+                    <div class="text-right text-sm text-gray-400 mt-1">
+                        No word limit
+                    </div>
+                    <div class="text-left mt-1">
+                        <button id="evaluate-comprehension-btn" class="px-3 py-1 bg-blue-500 hover:bg-blue-600 transition-colors text-white font-semibold rounded-lg shadow-md">
+                            Evaluate Comprehension
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Gemini Modal Pop-up -->
+        <div id="gemini-modal" class="modal-overlay">
+            <div class="modal-content">
+                <button class="modal-close-btn" id="modal-close-btn">&times;</button>
+                <h2 id="evaluation-box" class="text-2xl font-semibold text-gray-200 mb-4">Evaluated Result</h2>
+                <div id="gemini-output" class="mt-6 p-4 bg-gray-700 rounded-lg border border-gray-600 min-h-[100px]">
+                    <p class="text-gray-400">Generated content will appear here.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js">
+        
+    </script>
+</body>
+</html>
